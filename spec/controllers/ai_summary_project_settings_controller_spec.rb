@@ -7,6 +7,7 @@ RSpec.describe AiSummaryProjectSettingsController, type: :controller do
   let(:admin) { users(:users_001) }
 
   before do
+    project.enable_module!(:ai_summary)
     @request.session[:user_id] = admin.id
     User.current = admin
   end

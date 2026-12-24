@@ -2,7 +2,8 @@ require_relative '../rails_helper'
 
 RSpec.describe AiSummariesController, type: :controller do
   render_views
-  fixtures :projects, :issues, :users, :roles, :members, :member_roles
+  fixtures :projects, :issues, :users, :roles, :members, :member_roles,
+           :enabled_modules, :issue_statuses, :trackers, :projects_trackers, :enumerations
 
   include ActiveJob::TestHelper
 

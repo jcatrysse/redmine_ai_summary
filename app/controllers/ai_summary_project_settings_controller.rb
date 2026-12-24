@@ -21,7 +21,6 @@ class AiSummaryProjectSettingsController < ApplicationController
   end
 
   def authorize_manage_settings
-    return if User.current.admin?
     return if User.current.allowed_to?(:manage_ai_summary_settings, @project)
 
     render_403
