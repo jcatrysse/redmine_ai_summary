@@ -9,7 +9,7 @@ module RedmineAiSummary
         return tabs unless project
 
         enabled = project.module_enabled?(:ai_summary)
-        allowed = User.current.admin? || User.current.allowed_to?(:manage_ai_summary_settings, project)
+        allowed = User.current.allowed_to?(:manage_ai_summary_settings, project)
 
         if enabled && allowed && tabs.none? { |tab| tab[:name] == 'ai_summary' }
           tabs << {

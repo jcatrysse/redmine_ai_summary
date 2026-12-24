@@ -21,6 +21,16 @@ class ProjectsHelperPatchTest < ActionView::TestCase
     assert tabs.any? { |tab| tab[:name] == 'ai_summary' }
   end
 
+  # A closed project is read-only, for an administrator as well.
+  def test_admin_does_not_see_tab_in_closed_project
+    User.current = User.find(1)
+    EnabledModule.create!(project_id: @project.id, name: 'ai_summary')
+    @project.close
+    @project.reload
+
+    refute project_settings_tabs.any? { |tab| tab[:name] == 'ai_summary' }
+  end
+
   def test_member_without_permission_does_not_see_tab
     user = User.find(2)
     User.current = user
