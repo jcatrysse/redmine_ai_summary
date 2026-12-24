@@ -1,7 +1,9 @@
 require_relative '../../rails_helper'
 
 RSpec.describe 'ai_summaries/_summary.html.erb', type: :view do
-  fixtures :issues, :users, :projects
+  fixtures :issues, :users, :projects, :enabled_modules, :trackers, :projects_trackers
+
+  before { Project.find(1).enable_module!(:ai_summary) }
 
   it 'uses Redmine showAndScrollTo to open the notes editor when quoting' do
     issue = issues(:issues_001)

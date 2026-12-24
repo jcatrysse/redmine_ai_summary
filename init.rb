@@ -23,7 +23,7 @@ Redmine::Plugin.register :redmine_ai_summary do
   }, partial: 'settings/ai_summary_settings'
 
   project_module :ai_summary do
-    permission :view_issue_summary, { ai_summaries: [:content] }, public: true
+    permission :view_issue_summary, { ai_summaries: [:content] }, public: true, read: true
     permission :generate_issue_summary, { ai_summaries: [:create] }, public: false
     permission :generate_issue_summary_with_subtasks, { ai_summaries: [:create] }, public: false
     permission :destroy_issue_summary, { ai_summaries: [:destroy] }, public: false

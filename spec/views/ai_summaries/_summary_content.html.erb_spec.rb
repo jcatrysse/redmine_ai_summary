@@ -1,7 +1,9 @@
 require_relative '../../rails_helper'
 
 RSpec.describe 'ai_summaries/_summary_content.html.erb', type: :view do
-  fixtures :issues, :users, :projects
+  fixtures :issues, :users, :projects, :enabled_modules, :trackers, :projects_trackers
+
+  before { Project.find(1).enable_module!(:ai_summary) }
 
   it 'marks the error icon as a copy action when an error message exists' do
     issue = issues(:issues_001)

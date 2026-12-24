@@ -1,7 +1,7 @@
 <% summary = IssueSummary.includes(:updater).find_by(issue_id: @issue.id) %>
-<% can_view = User.current.admin? || User.current.allowed_to?(:view_issue_summary, @issue.project) %>
-<% can_generate = User.current.admin? || User.current.allowed_to?(:generate_issue_summary, @issue.project) %>
-<% can_generate_subtasks = User.current.admin? || User.current.allowed_to?(:generate_issue_summary_with_subtasks, @issue.project) %>
+<% can_view = User.current.allowed_to?(:view_issue_summary, @issue.project) %>
+<% can_generate = User.current.allowed_to?(:generate_issue_summary, @issue.project) %>
+<% can_generate_subtasks = User.current.allowed_to?(:generate_issue_summary_with_subtasks, @issue.project) %>
 <% if summary.present? ? can_view : (can_generate || can_generate_subtasks) %>
   <style>
     .summary-generating {

@@ -61,15 +61,12 @@ class AiSummariesController < ApplicationController
   end
 
   def check_view_permission
-    return if User.current.admin?
     return if User.current.allowed_to?(:view_issue_summary, @issue.project)
 
     render_403
   end
 
   def check_create_permission
-    return if User.current.admin?
-
     if params[:include_subtasks] == '1'
       return if User.current.allowed_to?(:generate_issue_summary_with_subtasks, @issue.project)
     else
@@ -80,7 +77,6 @@ class AiSummariesController < ApplicationController
   end
 
   def check_destroy_permission
-    return if User.current.admin?
     return if User.current.allowed_to?(:destroy_issue_summary, @issue.project)
 
     render_403

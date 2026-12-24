@@ -12,6 +12,7 @@ RSpec.describe AiSummariesController, type: :controller do
   let(:non_admin) { users(:users_002) }
 
   before do
+    issue.project.enable_module!(:ai_summary)
     @request.session[:user_id] = admin.id
     User.current = admin
   end

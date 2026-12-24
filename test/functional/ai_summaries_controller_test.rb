@@ -86,4 +86,66 @@ class AiSummariesControllerTest < ActionController::TestCase
     assert_response :success
     assert_includes response.body, 'Secret summary text'
   end
+
+  # An administrator passes every role check, not the module and not a closed project.
+  def test_an_administrator_changes_no_summary_in_a_closed_project
+    @request.session[:user_id] = 1
+    @issue.project.close
+
+    get :content, params: { issue_id: @issue.id }
+    assert_response :success
+    assert_includes response.body, 'Secret summary text'
+    assert_select '#generate-summary-button, a.icon-del, a.icon-quote', count: 0
+    assert_select 'a.icon-copy', count: 1
+
+    assert_changes_refused
+  end
+
+  def test_an_administrator_reads_and_changes_no_summary_with_the_module_off
+    @request.session[:user_id] = 1
+    @issue.project.disable_module!(:ai_summary)
+
+    get :content, params: { issue_id: @issue.id }
+    assert_response :forbidden
+
+    assert_changes_refused
+  end
+
+  def test_an_administrator_generates_and_destroys_in_an_open_project
+    @request.session[:user_id] = 1
+
+    get :content, params: { issue_id: @issue.id }
+    assert_select '#generate-summary-button, a.icon-del, a.icon-quote', count: 3
+
+    GenerateSummaryJob.expects(:perform_later).with(1, 1, 0).once
+    post :create, params: { issue_id: @issue.id }, xhr: true
+    assert_response :success
+    assert_equal 'generating', @summary.reload.status
+    delete :destroy, params: { issue_id: @issue.id, id: @summary.id }, xhr: true
+    refute IssueSummary.exists?(@summary.id)
+  end
+
+  # As core's own view permissions: a closed project stays readable.
+  def test_a_reader_still_sees_the_summary_in_a_closed_project
+    # The assignee: redmine_view_issue_description lets that user in without its permission.
+    @issue.update_column(:assigned_to_id, 2)
+    @request.session[:user_id] = 2
+    @issue.project.close
+
+    get :content, params: { issue_id: @issue.id }
+
+    assert_response :success
+    assert_includes response.body, 'Secret summary text'
+  end
+
+  def assert_changes_refused
+    [{}, { include_subtasks: '1' }].each do |options|
+      post :create, params: { issue_id: @issue.id }.merge(options), xhr: true
+      assert_response :forbidden
+    end
+    assert_equal 'up_to_date', @summary.reload.status
+    delete :destroy, params: { issue_id: @issue.id, id: @summary.id }, xhr: true
+    assert_response :forbidden
+    assert IssueSummary.exists?(@summary.id)
+  end
 end
