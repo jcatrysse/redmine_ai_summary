@@ -83,7 +83,7 @@
               title="<%= t('redmine_ai_summary.labels.summary_error', message: summary.error_message) %>"
               aria-label="<%= t('redmine_ai_summary.labels.summary_error', message: summary.error_message) %>"
               data-action="copy_error"
-              data-error-message="<%= summary.error_message.to_s %>"><%= sprite_icon('warning') %></span>
+              data-error-message="<%= summary.error_message.to_s %>"><%= sprite_icon('warning', t('redmine_ai_summary.labels.summary_error', message: summary.error_message.truncate(120))) %></span>
       <% end %>
       <% if summary&.summary.present? %>
         <% if issue.notes_addable? %>

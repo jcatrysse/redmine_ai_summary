@@ -51,6 +51,7 @@ class AiSummaryProjectSettingsAccessTest < Redmine::IntegrationTest
     assert_redirected_to '/projects/ecookbook/settings/ai_summary'
     follow_redirect!
     assert_response :success
+    assert_select '#flash_notice', text: 'Successful update.'
     assert_equal 'model-a', saved_model
   end
 

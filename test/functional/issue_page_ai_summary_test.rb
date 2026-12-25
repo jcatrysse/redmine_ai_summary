@@ -10,7 +10,7 @@ class IssuePageAiSummaryTest < ActionController::TestCase
   def setup
     @request.session[:user_id] = 1
     EnabledModule.find_or_create_by!(project_id: 1, name: 'ai_summary')
-    IssueSummary.create!(issue_id: 1, summary: 'Summary text', status: 'stale', error_message: 'API error')
+    IssueSummary.create!(issue_id: 1, summary: 'Summary text', status: 'stale', error_message: 'API "error"')
   end
 
   def test_summary_actions_carry_svg_icons
@@ -21,6 +21,7 @@ class IssuePageAiSummaryTest < ActionController::TestCase
     assert_select '#generate-summary-button svg use[href$=?]', '#icon--summary'
     assert_select '#regenerate-summary-button svg use[href$=?]', '#icon--summary'
     assert_select '#issue-summary [data-action=copy_error] svg use[href$=?]', '#icon--warning'
+    assert_select '#issue-summary [data-action=copy_error]', text: 'Last error: API "error"'
     assert_select '#issue-summary a[data-action=quote] svg use[href$=?]', '#icon--comment'
     assert_select '#issue-summary a[data-action=copy] svg use[href$=?]', '#icon--copy'
     assert_select '#issue-summary a.icon-del svg use[href$=?]', '#icon--del'

@@ -7,6 +7,7 @@ class AiSummaryProjectSettingsController < ApplicationController
     setting.assign_attributes(project_setting_attributes(setting))
 
     if setting.save
+      flash[:notice] = l(:notice_successful_update)
       redirect_to settings_project_path(@project, tab: 'ai_summary')
     else
       flash[:error] = setting.errors.full_messages.join(', ')
