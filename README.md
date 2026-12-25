@@ -88,6 +88,17 @@ When *Auto‑Generate* is enabled, the plugin reacts to **any** journal entry cr
 
 If the *Auto‑Generate only if a summary exists* option is turned on, the plugin will only run the generation when a manual summary has already been created for that issue.
 
+### What Is Sent
+
+There is one summary per issue, and everybody who can open the issue reads it. The provider therefore gets only what all of them, and the user who asks for the summary, may see:
+
+*   private notes and private subtasks are never sent;
+*   changes of a custom field only when everybody sees that field, and changes of which nothing may be seen not at all;
+*   related issues, subtasks and commit messages only when everybody sees them;
+*   fields hidden with the *redmine_issue_field_visibility* plugin for one of the readers are left out, the description included; with *redmine_view_issue_description* the description of a subtask is sent only when everybody can open that subtask.
+
+This is decided when a summary is generated, with the roles and settings of that moment. A summary made before stays as it is until it is generated again or deleted.
+
 ## Future Development
 
 No future development is as planned for now. 

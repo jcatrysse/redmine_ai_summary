@@ -12,7 +12,7 @@ module RedmineAiSummary
 
         client = initialize_openai_client(project)
 
-        issue_data = issue_data_for(issue, subtask_max_depth: subtask_max_depth)
+        issue_data = issue_data_for(issue, user, subtask_max_depth: subtask_max_depth)
 
         user_prompt = issue_data.to_json
 
@@ -82,12 +82,13 @@ module RedmineAiSummary
       OpenAI::Client.new(options)
     end
 
-    def self.issue_data_for(issue, subtask_max_depth:)
+    def self.issue_data_for(issue, user, subtask_max_depth:)
+      audience = RedmineAiSummary::Audience.new(issue, user)
       issue_data = {
         subject: issue.subject,
-        description: issue.description,
+        description: (issue.description unless audience.hides?('description', issue.project)),
         text_formatting: Setting.text_formatting,
-        changes: issue.changesets.map do |changeset|
+        changes: issue.changesets.select { |changeset| audience.sees_changeset?(changeset) }.map do |changeset|
           {
             id: changeset.id,
             comments: changeset.comments,
@@ -95,7 +96,11 @@ module RedmineAiSummary
           }
         end,
         # Private notes stay out: the summary is shown to users who may not see them.
-        notes: issue.journals.reject { |journal| journal.try(:private_notes) }.map do |journal|
+        # Neither does a change of which nothing may be seen.
+        notes: issue.journals.reject { |journal| journal.try(:private_notes) }.filter_map do |journal|
+          details = audience.visible_details(journal)
+          next if journal.notes.blank? && details.empty?
+
           entry = {
             id: journal.id,
             user: journal.user.login,
@@ -104,7 +109,7 @@ module RedmineAiSummary
           }
 
           if RedmineAiSummary::SettingsResolver.include_journal_changes?(issue.project)
-            entry[:details] = journal.details.map do |detail|
+            entry[:details] = details.map do |detail|
               old_value, new_value = resolve_detail_values(detail)
               prop_key = detail.prop_key
               if detail.property == 'cf'
@@ -127,7 +132,7 @@ module RedmineAiSummary
 
       depth = subtask_max_depth || subtask_max_depth_setting(issue)
       if depth.to_i.positive?
-        issue_data[:subtasks] = subtasks_for(issue, depth)
+        issue_data[:subtasks] = subtasks_for(issue, depth, audience)
       end
 
       issue_data
@@ -172,7 +177,7 @@ module RedmineAiSummary
       return old_value, new_value
     end
 
-    def self.subtasks_for(issue, max_depth)
+    def self.subtasks_for(issue, max_depth, audience)
       depth_limit = max_depth.to_i
       return [] if depth_limit <= 0
 
@@ -187,15 +192,18 @@ module RedmineAiSummary
 
       while (entry = queue.shift)
         subtask, depth = entry
-        # Private subtasks (and what hangs below them) stay out, like private notes.
-        next if subtask.try(:is_private)
+        # Private subtasks and those not everybody sees stay out, with what hangs below
+        # them, like private notes.
+        next if subtask.try(:is_private) || !audience.sees?(subtask)
+
+        show_description = audience.opens?(subtask) && !audience.hides?('description', subtask.project)
 
         results << {
           id: subtask.id,
           subject: subtask.subject,
-          description: subtask.description,
+          description: (subtask.description if show_description),
           status: subtask.status&.name,
-          assigned_to: subtask.assigned_to&.name,
+          assigned_to: (subtask.assigned_to&.name unless audience.hides?('assigned_to_id', subtask.project)),
           depth: depth
         }
 

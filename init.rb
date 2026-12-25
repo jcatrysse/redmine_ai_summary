@@ -34,6 +34,7 @@ Redmine::Plugin.register :redmine_ai_summary do
   require_dependency File.expand_path('lib/redmine_ai_summary/constants', __dir__)
   require_dependency File.expand_path('lib/redmine_ai_summary/hooks', __dir__)
   require_dependency File.expand_path('lib/redmine_ai_summary/settings_resolver', __dir__)
+  require_dependency File.expand_path('lib/redmine_ai_summary/audience', __dir__)
   require_dependency File.expand_path('lib/redmine_ai_summary/summary_generator', __dir__)
   require_dependency File.expand_path('lib/redmine_ai_summary/patches/issue_patch', __dir__)
   require_dependency File.expand_path('lib/redmine_ai_summary/patches/project_patch', __dir__)

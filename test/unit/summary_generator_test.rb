@@ -44,6 +44,27 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     end
   end
 
+  # The issues of these tests are plain objects; summary_visibility_test.rb checks
+  # with real ones what is left out.
+  class EverythingVisible
+    def visible_details(journal)
+      journal.details
+    end
+
+    def sees?(_issue)
+      true
+    end
+    alias opens? sees?
+
+    def hides?(_field, _project)
+      false
+    end
+  end
+
+  def setup
+    RedmineAiSummary::Audience.stubs(:new).returns(EverythingVisible.new)
+  end
+
   def test_resolve_detail_values_uses_custom_field_format_when_value_to_string_missing
     detail = FakeDetail.new('cf', '28', 'old', 'new')
     custom_field = FakeCustomField.new(FakeFormat.new)
@@ -85,6 +106,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     data = RedmineAiSummary::SummaryGenerator.send(
       :issue_data_for,
       issue,
+      nil,
       subtask_max_depth: 2
     )
 
@@ -99,6 +121,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     data = RedmineAiSummary::SummaryGenerator.send(
       :issue_data_for,
       issue,
+      nil,
       subtask_max_depth: 0
     )
 
@@ -112,6 +135,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     data = RedmineAiSummary::SummaryGenerator.send(
       :issue_data_for,
       issue,
+      nil,
       subtask_max_depth: nil
     )
 
@@ -129,7 +153,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     issue = FakeIssue.new(id: 1, subject: 'Main', description: 'Main description', journals: [journal])
 
     RedmineAiSummary::SettingsResolver.stubs(:include_journal_changes?).returns(false)
-    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, subtask_max_depth: 0)
+    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, nil, subtask_max_depth: 0)
 
     refute data[:notes].first.key?(:details)
   end
@@ -145,7 +169,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     issue = FakeIssue.new(id: 1, subject: 'Main', description: 'Main description', journals: [journal])
 
     RedmineAiSummary::SettingsResolver.stubs(:include_journal_changes?).returns(true)
-    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, subtask_max_depth: 0)
+    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, nil, subtask_max_depth: 0)
 
     assert data[:notes].first.key?(:details)
     assert_equal 'relates', data[:notes].first[:details].first[:prop_key]
@@ -173,7 +197,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     issue = FakeIssue.new(id: 1, subject: 'Main', description: 'Main description', journals: journals)
 
     RedmineAiSummary::SettingsResolver.stubs(:include_journal_changes?).returns(true)
-    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, subtask_max_depth: 0)
+    data = RedmineAiSummary::SummaryGenerator.send(:issue_data_for, issue, nil, subtask_max_depth: 0)
 
     assert_equal [1], data[:notes].map { |note| note[:id] }
     refute_includes data.to_json, 'private note'
@@ -186,7 +210,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
     public_child = PrivateFakeIssue.new(id: 2, subject: 'Public child', description: 'd')
     issue = PrivateFakeIssue.new(id: 1, subject: 'Main', description: 'd', children: [public_child, private_child])
 
-    subtasks = RedmineAiSummary::SummaryGenerator.send(:subtasks_for, issue, 3)
+    subtasks = RedmineAiSummary::SummaryGenerator.send(:subtasks_for, issue, 3, EverythingVisible.new)
 
     assert_equal ['Public child'], subtasks.map { |subtask| subtask[:subject] }
   end
@@ -223,7 +247,7 @@ class SummaryGeneratorTest < ActiveSupport::TestCase
       children: [child]
     )
 
-    subtasks = RedmineAiSummary::SummaryGenerator.send(:subtasks_for, issue, 1)
+    subtasks = RedmineAiSummary::SummaryGenerator.send(:subtasks_for, issue, 1, EverythingVisible.new)
 
     assert_equal 1, subtasks.size
     assert_equal 'Child', subtasks.first[:subject]
