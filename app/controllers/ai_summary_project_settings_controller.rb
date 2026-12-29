@@ -1,6 +1,17 @@
-class AiSummaryProjectSettingsController < ApplicationController
-  before_action :find_project
+# A refused save shows the project settings again, as ProjectsController#update
+# does: with its helpers and its data, those of the tabs of other plugins included
+class AiSummaryProjectSettingsController < ProjectsController
+  menu_item :settings
+  self.accept_api_auth_actions = []
+
   before_action :authorize_manage_settings
+
+  helper do
+    # This page has no address to come back to, so the tabs link to the settings
+    def project_settings_tabs
+      super.each { |tab| tab[:url] = settings_project_path(@project, tab: tab[:name]) if tab[:partial] }
+    end
+  end
 
   def update
     setting = AiSummaryProjectSetting.find_or_initialize_by(project_id: @project.id)
@@ -10,8 +21,11 @@ class AiSummaryProjectSettingsController < ApplicationController
       flash[:notice] = l(:notice_successful_update)
       redirect_to settings_project_path(@project, tab: 'ai_summary')
     else
-      flash[:error] = setting.errors.full_messages.join(', ')
-      redirect_to settings_project_path(@project, tab: 'ai_summary')
+      @ai_summary_project_setting = setting
+      params[:tab] = 'ai_summary'
+      settings
+      no_store
+      render action: 'settings'
     end
   end
 

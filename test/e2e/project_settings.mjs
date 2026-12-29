@@ -60,7 +60,8 @@ assert(override('api_key') === '"e2e-key"' && override('subtask_summary_max_dept
 await t.go(TAB);
 await t.page.fill('#ai_summary_settings_model_parameters_json', '[1, 2');
 await save();
-assert(await t.page.locator('#flash_error').count() === 1, 'error flash for invalid JSON');
+assert(await t.page.locator('#tab-content-ai_summary #errorExplanation').isVisible(), 'error on the tab for invalid JSON');
+assert(await t.page.inputValue('#ai_summary_settings_model_parameters_json') === '[1, 2', 'typed JSON kept');
 assert(override('model_parameters_json') === 'nil', `invalid JSON not stored: ${override('model_parameters_json')}`);
 await t.shot('invalid-json', 'Invalid model parameters JSON in the project: refused with an error message, nothing stored');
 

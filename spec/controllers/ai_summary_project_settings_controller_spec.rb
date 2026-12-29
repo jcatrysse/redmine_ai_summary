@@ -102,16 +102,21 @@ RSpec.describe AiSummaryProjectSettingsController, type: :controller do
     expect(setting.model_parameters_json).to eq('{"max_completion_tokens":500,"temperature":0.2}')
   end
 
-  it 'rejects invalid model parameters JSON' do
-    patch :update, params: {
-      project_id: project.id,
-      ai_summary_settings: {
-        model_parameters_json: '{invalid'
-      }
-    }
+  context 'with the page rendered' do
+    render_views
 
-    setting = AiSummaryProjectSetting.find_by(project_id: project.id)
-    expect(setting).to be_nil
-    expect(flash[:error]).to be_present
+    it 'rejects invalid model parameters JSON' do
+      patch :update, params: {
+        project_id: project.id,
+        ai_summary_settings: {
+          model_parameters_json: '{invalid'
+        }
+      }
+
+      setting = AiSummaryProjectSetting.find_by(project_id: project.id)
+      expect(setting).to be_nil
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('Model parameters (JSON) is invalid')
+    end
   end
 end
