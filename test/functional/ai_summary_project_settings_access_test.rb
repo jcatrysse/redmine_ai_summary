@@ -55,6 +55,32 @@ class AiSummaryProjectSettingsAccessTest < Redmine::IntegrationTest
     assert_equal 'model-a', saved_model
   end
 
+  def test_a_refused_save_shows_the_permission_alone_the_same_tabs
+    log_in_with(:manage_ai_summary_settings)
+    get '/projects/ecookbook/settings'
+    tabs = css_select('#content div.tabs a[id^="tab-"]').pluck('id')
+
+    put '/projects/ecookbook/ai_summary_settings', params: { ai_summary_settings: { model_parameters_json: '[1, 2' } }
+
+    assert_response :success
+    assert_select '#tab-content-ai_summary #errorExplanation'
+    assert_equal tabs, css_select('#content div.tabs a[id^="tab-"]').pluck('id')
+    %w[info members issues versions categories repositories boards activities].each do |tab|
+      assert_select "#tab-#{tab}, #tab-content-#{tab}", count: 0
+    end
+  end
+
+  def test_a_member_without_the_permission_saves_nothing
+    log_in_with(:edit_project, :select_project_modules, :manage_members)
+
+    ['{}', '[1, 2'].each do |json|
+      put '/projects/ecookbook/ai_summary_settings', params: { ai_summary_settings: { model: 'model-a',
+                                                                                      model_parameters_json: json } }
+      assert_response :forbidden
+    end
+    assert_nil saved_model
+  end
+
   def test_the_permission_opens_no_settings_with_the_module_off_or_in_a_closed_project
     log_in_with(:manage_ai_summary_settings)
 

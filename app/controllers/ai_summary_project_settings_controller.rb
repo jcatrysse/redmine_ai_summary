@@ -1,10 +1,9 @@
 # A refused save shows the project settings again, as ProjectsController#update
-# does: with its helpers and its data, those of the tabs of other plugins included
+# does: with its helpers and its data, those of the tabs of other plugins included.
+# Its authorize asks for manage_ai_summary_settings, the permission of this action.
 class AiSummaryProjectSettingsController < ProjectsController
   menu_item :settings
   self.accept_api_auth_actions = []
-
-  before_action :authorize_manage_settings
 
   helper do
     # This page has no address to come back to, so the tabs link to the settings
@@ -33,12 +32,6 @@ class AiSummaryProjectSettingsController < ProjectsController
 
   def find_project
     @project = Project.find(params[:project_id])
-  end
-
-  def authorize_manage_settings
-    return if User.current.allowed_to?(:manage_ai_summary_settings, @project)
-
-    render_403
   end
 
   def project_setting_attributes(setting)
