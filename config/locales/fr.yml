@@ -65,6 +65,8 @@ fr:
       summary_copied: "Résumé copié dans le presse-papiers."
       summary_copy_failed: "Échec de la copie du résumé."
       summary_quoted: "Résumé cité dans les notes."
+      error_copied: Erreur copiée dans le presse-papiers.
+      error_copy_failed: Échec de la copie de l’erreur.
     flash:
       summary_created: "Résumé créé avec succès."
       summary_creation_failed: "Échec de la création du résumé."

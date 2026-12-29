@@ -65,6 +65,8 @@ es:
       summary_copied: "Resumen copiado al portapapeles."
       summary_copy_failed: "No se pudo copiar el resumen."
       summary_quoted: "Resumen citado en las notas."
+      error_copied: Error copiado al portapapeles.
+      error_copy_failed: No se pudo copiar el error.
     flash:
       summary_created: "Resumen creado correctamente."
       summary_creation_failed: "No se pudo crear el resumen."
