@@ -76,3 +76,4 @@ de:
   permission_generate_issue_summary_with_subtasks: "Zusammenfassung mit Unteraufgaben generieren"
   permission_destroy_issue_summary: "Zusammenfassung zurücksetzen"
   permission_manage_ai_summary_settings: "KI-Zusammenfassungseinstellungen verwalten"
+  project_module_ai_summary: KI-Zusammenfassung

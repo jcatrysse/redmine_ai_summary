@@ -76,3 +76,4 @@ fr:
   permission_generate_issue_summary_with_subtasks: "Générer le résumé avec sous-tâches"
   permission_destroy_issue_summary: "Réinitialiser le résumé"
   permission_manage_ai_summary_settings: "Gérer les paramètres de résumé IA"
+  project_module_ai_summary: Résumé IA

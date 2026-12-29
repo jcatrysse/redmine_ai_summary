@@ -76,3 +76,4 @@ en:
   permission_generate_issue_summary_with_subtasks: "Generate summary with subtasks"
   permission_destroy_issue_summary: "Reset summary"
   permission_manage_ai_summary_settings: "Manage AI summary settings"
+  project_module_ai_summary: AI summary

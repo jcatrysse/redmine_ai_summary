@@ -76,3 +76,4 @@ nl:
   permission_generate_issue_summary_with_subtasks: "Samenvatting genereren met subtaken"
   permission_destroy_issue_summary: "Samenvatting resetten"
   permission_manage_ai_summary_settings: "AI-samenvattingsinstellingen beheren"
+  project_module_ai_summary: AI-samenvatting
