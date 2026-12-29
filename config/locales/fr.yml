@@ -2,7 +2,7 @@ fr:
   redmine_ai_summary:
     settings:
       auto_generate: "Génération automatique"
-      auto_generate_description: "Régénérer automatiquement les résumés pour les tickets obsolètes."
+      auto_generate_description: Régénérer automatiquement les résumés pour les demandes obsolètes.
       api_endpoint: "Point de terminaison API"
       api_endpoint_description: "L’URL du point de terminaison API utilisé pour générer les résumés. Laissez vide pour l’API OpenAI."
       api_key: "Clé API"
@@ -42,7 +42,7 @@ fr:
       list_models: "Lister les modèles"
       reset_prompt: "Réinitialiser à l’invite par défaut"
     labels:
-      issue_summary: "Résumé du ticket"
+      issue_summary: Résumé de la demande
       created_by_on: "créé par %{name} le %{date}"
       updated_by_on: "mis à jour par %{name} le %{date}"
       summary_error: "Dernière erreur : %{message}"
@@ -51,8 +51,8 @@ fr:
       generating_summary: "Génération du résumé..."
       summary_is_stale: "Le résumé est obsolète et doit être régénéré."
       summary_is_old: "(Ancien)"
-      are_you_sure_generate_summary: "Êtes-vous sûr de vouloir générer un résumé pour ce ticket ?"
-      are_you_sure_generate_summary_with_subtasks: "Êtes-vous sûr de vouloir générer un résumé avec sous-tâches pour ce ticket ?"
+      are_you_sure_generate_summary: Êtes-vous sûr de vouloir générer un résumé pour cette demande ?
+      are_you_sure_generate_summary_with_subtasks: Êtes-vous sûr de vouloir générer un résumé avec sous-tâches pour cette demande ?
       are_you_sure_destroy_summary: "Êtes-vous sûr de vouloir réinitialiser ce résumé ?"
       no_permission: "Vous n’avez pas l’autorisation de générer des résumés."
       no_models_available: "Aucun modèle disponible."

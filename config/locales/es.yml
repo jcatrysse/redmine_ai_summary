@@ -2,7 +2,7 @@ es:
   redmine_ai_summary:
     settings:
       auto_generate: "Generación automática"
-      auto_generate_description: "Regenerar automáticamente los resúmenes de incidencias desactualizadas."
+      auto_generate_description: Regenerar automáticamente los resúmenes de peticiones desactualizadas.
       api_endpoint: "Endpoint de API"
       api_endpoint_description: "La URL del endpoint de API para generar resúmenes. Dejar vacío para la API de OpenAI."
       api_key: "Clave API"
@@ -42,7 +42,7 @@ es:
       list_models: "Listar modelos"
       reset_prompt: "Restablecer al prompt predeterminado"
     labels:
-      issue_summary: "Resumen de la incidencia"
+      issue_summary: Resumen de la petición
       created_by_on: "creado por %{name} el %{date}"
       updated_by_on: "actualizado por %{name} el %{date}"
       summary_error: "Último error: %{message}"
@@ -51,8 +51,8 @@ es:
       generating_summary: "Generando resumen..."
       summary_is_stale: "El resumen está desactualizado y debe regenerarse."
       summary_is_old: "(Antiguo)"
-      are_you_sure_generate_summary: "¿Seguro que deseas generar un resumen para esta incidencia?"
-      are_you_sure_generate_summary_with_subtasks: "¿Seguro que deseas generar un resumen con subtareas para esta incidencia?"
+      are_you_sure_generate_summary: ¿Seguro que deseas generar un resumen para esta petición?
+      are_you_sure_generate_summary_with_subtasks: ¿Seguro que deseas generar un resumen con subtareas para esta petición?
       are_you_sure_destroy_summary: "¿Seguro que deseas restablecer este resumen?"
       no_permission: "No tienes permiso para generar resúmenes."
       no_models_available: "No hay modelos disponibles."

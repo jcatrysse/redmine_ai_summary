@@ -19,7 +19,7 @@ nl:
       system_prompt_description: "De prompt die wordt gebruikt bij het genereren van samenvattingen. Dit moet instructies bevatten voor het AI-model."
       max_completion_tokens: "Max. voltooiingstokens"
       max_completion_tokens_description: "Het maximum aantal tokens dat het AI-model kan genereren voor een samenvatting."
-      confirm_reset_prompt: "Weet je zeker dat je de systeemprompt wilt terugzetten naar de standaardwaarde? Je huidige aangepaste prompt gaat verloren."
+      confirm_reset_prompt: Weet u zeker dat u de systeemprompt wilt terugzetten naar de standaardwaarde? Uw huidige aangepaste prompt gaat verloren.
       auto_requires_existing_summary: "Automatisch genereren alleen als er al een samenvatting is"
       auto_requires_existing_summary_description: "Indien ingeschakeld wordt automatisch genereren alleen uitgevoerd nadat er minstens één keer handmatig een samenvatting is gemaakt."
       subtask_summary_max_depth: "Maximale subtaakdiepte"
@@ -51,10 +51,10 @@ nl:
       generating_summary: "Samenvatting wordt gegenereerd..."
       summary_is_stale: "De samenvatting is verouderd en moet opnieuw worden gegenereerd."
       summary_is_old: "(Oud)"
-      are_you_sure_generate_summary: "Weet je zeker dat je een samenvatting voor dit issue wilt genereren?"
-      are_you_sure_generate_summary_with_subtasks: "Weet je zeker dat je een samenvatting met subtaken voor dit issue wilt genereren?"
-      are_you_sure_destroy_summary: "Weet je zeker dat je deze samenvatting wilt resetten?"
-      no_permission: "Je hebt geen rechten om samenvattingen te genereren."
+      are_you_sure_generate_summary: Weet u zeker dat u een samenvatting voor dit issue wilt genereren?
+      are_you_sure_generate_summary_with_subtasks: Weet u zeker dat u een samenvatting met subtaken voor dit issue wilt genereren?
+      are_you_sure_destroy_summary: Weet u zeker dat u deze samenvatting wilt resetten?
+      no_permission: U hebt geen rechten om samenvattingen te genereren.
       no_models_available: "Geen modellen beschikbaar."
       api_test_failed: "API-test is mislukt."
       api_models_failed: "Modellen ophalen is mislukt."

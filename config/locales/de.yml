@@ -2,7 +2,7 @@ de:
   redmine_ai_summary:
     settings:
       auto_generate: "Automatisch generieren"
-      auto_generate_description: "Veraltete Vorgänge automatisch neu zusammenfassen."
+      auto_generate_description: Veraltete Tickets automatisch neu zusammenfassen.
       api_endpoint: "API-Endpunkt"
       api_endpoint_description: "Die URL des API-Endpunkts für die Zusammenfassung. Leer lassen für die OpenAI API."
       api_key: "API-Schlüssel"
@@ -22,9 +22,9 @@ de:
       confirm_reset_prompt: "Möchten Sie den System-Prompt wirklich auf den Standardwert zurücksetzen? Ihre aktuelle benutzerdefinierte Eingabe geht verloren."
       auto_requires_existing_summary: "Automatisch generieren nur, wenn eine Zusammenfassung existiert"
       auto_requires_existing_summary_description: "Wenn aktiviert, läuft die automatische Generierung erst, nachdem mindestens einmal eine manuelle Zusammenfassung erstellt wurde."
-      subtask_summary_max_depth: "Maximale Unteraufgaben-Tiefe"
-      subtask_summary_max_depth_description: "Maximale Tiefe der Unteraufgaben, die bei der Generierung mit Unteraufgaben berücksichtigt wird. Verwenden Sie 0 zum Deaktivieren."
-      subtask_summary_max_depth_project_description: "Überschreibt die globale Unteraufgaben-Tiefe für dieses Projekt. Leer lassen, um die globale Einstellung zu verwenden."
+      subtask_summary_max_depth: Maximale Tiefe der untergeordneten Tickets
+      subtask_summary_max_depth_description: Maximale Tiefe der untergeordneten Tickets, die bei der Generierung mit untergeordneten Tickets berücksichtigt wird. Verwenden Sie 0 zum Deaktivieren.
+      subtask_summary_max_depth_project_description: Überschreibt die globale Tiefe der untergeordneten Tickets für dieses Projekt. Leer lassen, um die globale Einstellung zu verwenden.
       debug_logging: "Debug-Protokollierung"
       debug_logging_description: "Protokolliert Anfrage-/Antwortdaten zur Fehleranalyse der Zusammenfassung."
       include_journal_changes: "Journal-Änderungen einbeziehen"
@@ -32,9 +32,9 @@ de:
       project_settings: "KI-Zusammenfassung"
     buttons:
       generate_summary: "Zusammenfassung generieren"
-      generate_summary_with_subtasks: "Zusammenfassung generieren (mit Unteraufgaben)"
+      generate_summary_with_subtasks: Zusammenfassung generieren (mit untergeordneten Tickets)
       regenerate: "Neu generieren"
-      regenerate_with_subtasks: "Neu generieren (mit Unteraufgaben)"
+      regenerate_with_subtasks: Neu generieren (mit untergeordneten Tickets)
       destroy_summary: "Zusammenfassung zurücksetzen"
       quote_summary: "Zusammenfassung zitieren"
       copy_summary: "Zusammenfassung kopieren"
@@ -42,7 +42,7 @@ de:
       list_models: "Modelle auflisten"
       reset_prompt: "Auf Standard-Prompt zurücksetzen"
     labels:
-      issue_summary: "Vorgangszusammenfassung"
+      issue_summary: Ticketzusammenfassung
       created_by_on: "erstellt von %{name} am %{date}"
       updated_by_on: "aktualisiert von %{name} am %{date}"
       summary_error: "Letzter Fehler: %{message}"
@@ -51,8 +51,8 @@ de:
       generating_summary: "Zusammenfassung wird generiert..."
       summary_is_stale: "Die Zusammenfassung ist veraltet und muss neu erstellt werden."
       summary_is_old: "(Alt)"
-      are_you_sure_generate_summary: "Möchten Sie wirklich eine Zusammenfassung für diesen Vorgang generieren?"
-      are_you_sure_generate_summary_with_subtasks: "Möchten Sie wirklich eine Zusammenfassung mit Unteraufgaben für diesen Vorgang generieren?"
+      are_you_sure_generate_summary: Möchten Sie wirklich eine Zusammenfassung für dieses Ticket generieren?
+      are_you_sure_generate_summary_with_subtasks: Möchten Sie wirklich eine Zusammenfassung mit untergeordneten Tickets für dieses Ticket generieren?
       are_you_sure_destroy_summary: "Möchten Sie diese Zusammenfassung wirklich zurücksetzen?"
       no_permission: "Sie haben keine Berechtigung, Zusammenfassungen zu erstellen."
       no_models_available: "Keine Modelle verfügbar."
@@ -73,7 +73,7 @@ de:
 
   permission_view_issue_summary: "Zusammenfassung ansehen"
   permission_generate_issue_summary: "Zusammenfassung generieren"
-  permission_generate_issue_summary_with_subtasks: "Zusammenfassung mit Unteraufgaben generieren"
+  permission_generate_issue_summary_with_subtasks: Zusammenfassung mit untergeordneten Tickets generieren
   permission_destroy_issue_summary: "Zusammenfassung zurücksetzen"
   permission_manage_ai_summary_settings: "KI-Zusammenfassungseinstellungen verwalten"
   project_module_ai_summary: KI-Zusammenfassung
