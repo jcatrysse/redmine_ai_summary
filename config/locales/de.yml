@@ -77,3 +77,6 @@ de:
   permission_destroy_issue_summary: "Zusammenfassung zurücksetzen"
   permission_manage_ai_summary_settings: "KI-Zusammenfassungseinstellungen verwalten"
   project_module_ai_summary: KI-Zusammenfassung
+  field_ai_summary_project_setting_model_parameters_json: "Modellparameter (JSON)"
+  field_ai_summary_project_setting_max_completion_tokens: "Max. Completion-Tokens"
+  field_ai_summary_project_setting_subtask_summary_max_depth: Maximale Tiefe der untergeordneten Tickets

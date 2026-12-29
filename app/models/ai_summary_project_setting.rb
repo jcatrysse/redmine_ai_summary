@@ -1,4 +1,4 @@
-class AiSummaryProjectSetting < ActiveRecord::Base
+class AiSummaryProjectSetting < ApplicationRecord
   self.table_name = 'ai_summary_project_settings'
 
   belongs_to :project

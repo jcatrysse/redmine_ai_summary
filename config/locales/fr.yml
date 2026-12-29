@@ -77,3 +77,6 @@ fr:
   permission_destroy_issue_summary: "Réinitialiser le résumé"
   permission_manage_ai_summary_settings: "Gérer les paramètres de résumé IA"
   project_module_ai_summary: Résumé IA
+  field_ai_summary_project_setting_model_parameters_json: "Paramètres du modèle (JSON)"
+  field_ai_summary_project_setting_max_completion_tokens: "Nombre max de tokens"
+  field_ai_summary_project_setting_subtask_summary_max_depth: "Profondeur maximale des sous-tâches"

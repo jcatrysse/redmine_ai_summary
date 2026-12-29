@@ -77,3 +77,6 @@ nl:
   permission_destroy_issue_summary: "Samenvatting resetten"
   permission_manage_ai_summary_settings: "AI-samenvattingsinstellingen beheren"
   project_module_ai_summary: AI-samenvatting
+  field_ai_summary_project_setting_model_parameters_json: "Modelparameters (JSON)"
+  field_ai_summary_project_setting_max_completion_tokens: "Max. voltooiingstokens"
+  field_ai_summary_project_setting_subtask_summary_max_depth: "Maximale subtaakdiepte"
