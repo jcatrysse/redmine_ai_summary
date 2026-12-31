@@ -69,7 +69,7 @@
         <% end %>
         <%= textilizable summary.summary %>
         <p><small>
-          <%= t('redmine_ai_summary.labels.updated_by_on', name: summary.updater&.name, date: summary.updated_at&.strftime('%Y-%m-%d %H:%M')) %>
+          <%= t('redmine_ai_summary.labels.updated_by_on', name: summary.updater&.name, date: format_time(summary.updated_at)) %>
         </small></p>
       </div>
     <% else %>
