@@ -36,6 +36,26 @@ class AiSummaryProjectSettingsAccessTest < Redmine::IntegrationTest
     assert_response :forbidden
   end
 
+  # An older value: the tab does not show it, a summary still uses it
+  def test_a_save_of_the_tab_keeps_the_token_limit
+    AiSummaryProjectSetting.create!(project_id: 1, max_completion_tokens: 750, model: 'model-a')
+    log_in_with(:manage_ai_summary_settings)
+
+    get '/projects/ecookbook/settings/ai_summary'
+    names = css_select('#tab-content-ai_summary [name^="ai_summary_settings"]').pluck('name')
+    assert_not_empty names
+    put '/projects/ecookbook/ai_summary_settings', params: names.index_with('').merge('ai_summary_settings[model]' => 'model-b')
+
+    assert_redirected_to '/projects/ecookbook/settings/ai_summary'
+    assert_equal ['model-b', 750], AiSummaryProjectSetting.where(project_id: 1).pick(:model, :max_completion_tokens)
+
+    # One that is sent is saved, as before
+    { '900' => 900, '' => nil }.each do |sent, saved|
+      put '/projects/ecookbook/ai_summary_settings', params: { ai_summary_settings: { max_completion_tokens: sent } }
+      assert_equal [saved], AiSummaryProjectSetting.where(project_id: 1).pluck(:max_completion_tokens)
+    end
+  end
+
   def test_the_permission_alone_opens_the_tab_and_saves_it
     log_in_with(:manage_ai_summary_settings)
 

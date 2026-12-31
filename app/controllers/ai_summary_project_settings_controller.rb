@@ -36,7 +36,7 @@ class AiSummaryProjectSettingsController < ProjectsController
 
   def project_setting_attributes(setting)
     raw = params.fetch(:ai_summary_settings, {})
-    {
+    attributes = {
       auto_generate: boolean_param(raw[:auto_generate]),
       auto_requires_existing_summary: boolean_param(raw[:auto_requires_existing_summary]),
       subtask_summary_max_depth: number_param(raw[:subtask_summary_max_depth]),
@@ -45,10 +45,12 @@ class AiSummaryProjectSettingsController < ProjectsController
       model: raw[:model].presence,
       model_parameters_json: normalize_json_param(raw[:model_parameters_json]),
       system_prompt: raw[:system_prompt].presence,
-      max_completion_tokens: number_param(raw[:max_completion_tokens]),
       debug_logging: boolean_param(raw[:debug_logging]),
       include_journal_changes: boolean_param(raw[:include_journal_changes])
     }
+    # The tab does not show this one: a value saved before stays
+    attributes[:max_completion_tokens] = number_param(raw[:max_completion_tokens]) if raw.key?(:max_completion_tokens)
+    attributes
   end
 
   def normalize_json_param(value)
