@@ -42,7 +42,7 @@ await t.shot('saved', 'Overrides saved: the model shows e2e-empty, the project A
 await t.go(`/issues/${id}`);
 await Promise.all([
   t.page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/ai_summaries')),
-  t.page.click('#generate-summary-button'),
+  ai.clickGenerate(t.page),
 ]);
 await t.page.waitForTimeout(500);
 await t.page.waitForSelector('#issue-summary[data-status="stale"]', { timeout: 20000 }).catch(() => {});
@@ -75,7 +75,7 @@ assert(override('model') === 'nil' && override('api_key') === 'nil', 'overrides 
 await t.go(`/issues/${id}`);
 await Promise.all([
   t.page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/ai_summaries')),
-  t.page.click('#generate-summary-button'),
+  ai.clickGenerate(t.page),
 ]);
 await t.page.waitForTimeout(500);
 await t.page.waitForSelector('#issue-summary[data-status="up_to_date"]', { timeout: 20000 }).catch(() => {});

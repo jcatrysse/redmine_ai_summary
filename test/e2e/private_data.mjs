@@ -19,7 +19,7 @@ async function generate() {
   await t.go(`/issues/${id}`);
   await Promise.all([
     t.page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/ai_summaries')),
-    t.page.click('#generate-summary-with-subtasks-button'),
+    ai.clickGenerate(t.page, 1),
   ]);
   await t.page.waitForTimeout(500);
   await t.page.waitForSelector('#issue-summary[data-status="up_to_date"]', { timeout: 20000 }).catch(() => {});

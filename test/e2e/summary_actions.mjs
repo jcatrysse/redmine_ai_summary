@@ -19,8 +19,15 @@ await t.login('manager');
 await t.page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: t.BASE });
 t.page.on('dialog', d => d.accept());
 await t.go(`/issues/${id}`);
-await t.page.click('#generate-summary-button');
+const menuItems = () => t.page.locator('.summary-menu-item').count();
+assert(!await t.page.locator('#issue-summary').isVisible(), 'no block without a summary');
+await t.page.locator('#content > .contextual .drdn-trigger').first().click();
+await t.shot('menu', 'Without a summary there is no block; the "..." menu offers Generate Summary');
+await t.page.locator('#content > .contextual .summary-menu-item').first().click();
 assert(await waitForStatus('up_to_date') === 'up_to_date', 'generated');
+assert(await t.page.locator('#issue-summary').isVisible(), 'the block appears with the summary');
+assert(await menuItems() === 0, 'the menu offers nothing while the block is there');
+assert(await t.page.locator('#content .drdn.expanded').count() === 0, 'the menu is closed');
 await t.page.waitForTimeout(300);
 const summaryText = 'Fake summary* of "E2E related issue"';
 const notesIn = async () => Number(((await t.page.locator('#issue-summary .wiki').innerText()).match(/(\d+) note\(s\)/) || [])[1]);
@@ -65,10 +72,11 @@ await t.shot('regenerated', 'Regenerate produced a fresh summary; the stale warn
 
 // delete, with confirmation, back to the empty state
 await t.page.locator('#issue-summary a.icon-del').click();
-await t.page.waitForSelector('#issue-summary[data-status="new"]', { timeout: 5000 }).catch(() => {});
+await t.page.waitForSelector('#issue-summary[data-status="new"]', { state: 'attached', timeout: 5000 }).catch(() => {});
 assert(await status() === 'new', 'deleted');
 assert(ai.rails(`print IssueSummary.where(issue_id: ${id}).count`) === '0', 'summary row gone');
-await t.page.locator('#issue-summary-container').scrollIntoViewIfNeeded();
-await t.shot('deleted', 'Reset Summary (after the confirmation) deleted the summary: back to "No summary available yet."');
+assert(!await t.page.locator('#issue-summary').isVisible(), 'the block is gone with the summary');
+assert(await menuItems() > 0, 'the menu offers Generate Summary again');
+await t.shot('deleted', 'Reset Summary (after the confirmation) deleted the summary: the block is gone');
 
 await t.done();

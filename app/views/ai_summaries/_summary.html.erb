@@ -83,6 +83,7 @@
             var newSummary = tempDiv.querySelector('#issue-summary');
             var newStatus = newSummary ? newSummary.dataset.status : 'new';
             container.innerHTML = html;
+            window.placeSummaryButtons();
 
             if (newStatus === 'up_to_date') {
               stopPolling();
@@ -95,6 +96,15 @@
             }
           });
       }
+
+      // The generate buttons of a hidden block are offered in the "..." menu of the issue
+      window.placeSummaryButtons = function() {
+        $('.summary-menu-item').remove();
+        $('#issue-summary[hidden]').find('#generate-summary-button, #generate-summary-with-subtasks-button')
+          .clone().removeAttr('id').addClass('summary-menu-item')
+          .appendTo('#content > .contextual .drdn-items');
+      }
+      $(document).ready(window.placeSummaryButtons);
 
       var initialSummary = container.querySelector('#issue-summary');
       if (initialSummary && initialSummary.dataset.status === 'generating') {

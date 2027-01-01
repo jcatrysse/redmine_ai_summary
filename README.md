@@ -65,14 +65,12 @@ For the plugin to be active on a project, you must enable the **AI Summary** mod
 ### Manual Generation
 
 1.  Navigate to any issue in a project where the module is enabled.
-2.  If you have the required permissions, you will see a "Generate Summary" button.
+2.  If you have the required permissions, the "..." menu of the issue has a "Generate Summary" item. Once there is a summary, the button is in its block on the page.
 3.  Click the button to generate a new summary. The latest summary will be saved and displayed.
 4.  If **Max subtask depth** is set above 0, you will also see a "Generate Summary (with subtasks)" button.
 5.  Project admins can override the subtask depth from **Project Settings > AI Summary** (requires the project permission).
 
-Before generating a summary, the issue page will look like this:
-
-![No Summary](docs/images/no_summary.png)
+As long as there is no summary, the issue page shows no block for it.
 
 While the summary is being generated, a loading indicator is displayed:
 

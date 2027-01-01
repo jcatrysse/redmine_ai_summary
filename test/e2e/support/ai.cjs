@@ -63,4 +63,16 @@ function issueId(subject) {
   return rails(`print Issue.find_by!(subject: ENV['SUBJECT']).id`, { SUBJECT: subject });
 }
 
-module.exports = { startLlm, llmMark, llmRequests, rails, pluginSettings, resetSummaries, issueId, ENDPOINT };
+// Generate Summary, or +index+ 1 for the one with subtasks: in the "..." menu of
+// the issue as long as there is nothing to show, then in the block.
+async function clickGenerate(page, index = 0) {
+  if (await page.locator('#issue-summary').isVisible()) {
+    await page.click(['#generate-summary-button', '#generate-summary-with-subtasks-button'][index]);
+  } else {
+    const menu = page.locator('#content > .contextual .drdn').first();
+    await menu.locator('.drdn-trigger').click();
+    await menu.locator('.summary-menu-item').nth(index).click();
+  }
+}
+
+module.exports = { startLlm, llmMark, llmRequests, rails, pluginSettings, resetSummaries, issueId, clickGenerate, ENDPOINT };

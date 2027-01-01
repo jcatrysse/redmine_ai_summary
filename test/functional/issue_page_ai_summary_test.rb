@@ -47,6 +47,22 @@ class IssuePageAiSummaryTest < ActionController::TestCase
     assert_select '#issue-summary a.icon-del, #issue-summary a[data-action=quote]', count: 0
   end
 
+  def test_the_block_is_hidden_until_there_is_something_to_show
+    { { summary: 'Summary text', status: 'up_to_date', error_message: nil } => false,
+      { summary: nil, status: 'stale', error_message: 'API error' } => false,
+      { summary: nil, status: 'generating', error_message: nil } => false,
+      { summary: nil, status: 'stale', error_message: nil } => true }.each do |attributes, hidden|
+      IssueSummary.update_all(attributes)
+      get :show, params: { id: 1 }
+      assert_select '#issue-summary[hidden]', { count: hidden ? 1 : 0 }, attributes.inspect
+    end
+
+    IssueSummary.delete_all
+    get :show, params: { id: 1 }
+    # The "..." menu takes the button from the hidden block
+    assert_select '#issue-summary[hidden] #generate-summary-button'
+  end
+
   def test_nothing_on_the_issue_page_with_the_module_off
     Project.find(1).disable_module!(:ai_summary)
     get :show, params: { id: 1 }

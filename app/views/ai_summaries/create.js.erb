@@ -1,3 +1,6 @@
 <% summary = IssueSummary.includes(:creator, :updater).find_by(issue_id: @issue.id) %>
 $("#issue-summary-container").html("<%= j render(partial: 'ai_summaries/summary_content', locals: { issue: @issue, summary: summary }) %>");
+window.placeSummaryButtons();
+$('#content > .contextual .drdn').removeClass('expanded');
+document.getElementById('issue-summary').scrollIntoView({ block: 'nearest' });
 window.startSummaryPolling();

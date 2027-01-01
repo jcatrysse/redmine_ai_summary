@@ -1,5 +1,7 @@
 <%# locals: (issue:, summary:) %>
-<div id="issue-summary"
+<%# Nothing to show yet: the block is hidden, its buttons are in the "..." menu %>
+<% empty = summary.nil? || (summary.status != 'generating' && summary.summary.blank? && summary.error_message.blank?) %>
+<div id="issue-summary" <%= 'hidden' if empty %>
      data-status="<%= summary&.status || 'new' %>"
      data-summary-text="<%= summary&.summary.present? ? json_escape(summary.summary.to_json) : '\"\"' %>">
   <hr />

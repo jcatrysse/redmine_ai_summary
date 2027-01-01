@@ -22,14 +22,14 @@ async function waitForStatus(status, timeout = 20000) {
 await t.login('manager');
 t.page.on('dialog', d => d.accept());
 await t.go(`/issues/${parent}`);
-assert(await t.page.locator('#issue-summary').getByText('No summary available yet.').count() === 1, 'empty state shown');
+assert(!await t.page.locator('#issue-summary').isVisible(), 'no block without a summary');
 assert(await t.page.locator('#generate-summary-button svg use').count() === 1, 'generate button has an SVG icon');
-await t.page.locator('#issue-summary-container').scrollIntoViewIfNeeded();
-await t.shot('manager-empty', 'Manager, no summary yet: the empty state and both generate buttons, each with its SVG icon');
+assert(await t.page.locator('#content > .contextual .drdn').first().locator('.summary-menu-item svg use').count() === 2, 'both in the menu, with an icon');
+await t.shot('manager-empty', 'Manager, no summary yet: no block, both generate buttons are in the "..." menu');
 
 // manager: generate, the "generating" state, then the polled result
 let mark = ai.llmMark();
-await t.page.click('#generate-summary-button');
+await ai.clickGenerate(t.page);
 await waitForStatus('generating', 5000);
 await t.shot('manager-generating', 'Manager clicked Generate Summary: the block shows that the summary is being generated');
 let status = await waitForStatus('up_to_date');
@@ -45,7 +45,7 @@ await t.shot('manager-generated', 'Polling replaced the block with the generated
 
 // manager: with subtasks
 mark = ai.llmMark();
-await t.page.click('#generate-summary-with-subtasks-button');
+await ai.clickGenerate(t.page, 1);
 await waitForStatus('generating', 5000);
 status = await waitForStatus('up_to_date');
 await t.page.waitForTimeout(300);

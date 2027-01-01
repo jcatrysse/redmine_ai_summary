@@ -15,7 +15,7 @@ async function generateAndWait(expected) {
   await t.go(`/issues/${id}`);
   await Promise.all([
     t.page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/ai_summaries')),
-    t.page.click('#generate-summary-button'),
+    ai.clickGenerate(t.page),
   ]);
   await t.page.waitForTimeout(500); // create.js has replaced the block and started polling
   await t.page.waitForSelector(`#issue-summary[data-status="${expected}"]`, { timeout: 20000 }).catch(() => {});
